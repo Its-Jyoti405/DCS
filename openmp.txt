@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <omp.h>
+
+int main() {
+    int N = 16;             
+    int array[N];
+
+    // Initialize array
+    for(int i = 0; i < N; i++)
+        array[i] = i + 1;
+
+    int total_sum = 0;
+    int num_threads = 4;    
+
+    #pragma omp parallel num_threads(num_threads)
+    {
+        int tid = omp_get_thread_num();  
+        int local_sum = 0;
+
+        int chunk_size = N / num_threads; 
+        int start = tid * chunk_size;
+        int end = start + chunk_size;
+
+        for(int i = start; i < end; i++)
+            local_sum += array[i];
+
+        printf("Thread %d calculated local sum = %d\n", tid, local_sum);
+
+        #pragma omp atomic
+        total_sum += local_sum;
+    }
+
+    printf("Total sum = %d\n", total_sum);
+    return 0;
+}
+
+run command
+-->gcc -fopenmp sum_openmp.c -o sum_openmp.exe
+-->sum_openmp.exe
+Thread 0 calculated local sum = 10
+Thread 1 calculated local sum = 26
+Thread 2 calculated local sum = 42
+Thread 3 calculated local sum = 58
+Total sum = 136
+
+needs c compiler

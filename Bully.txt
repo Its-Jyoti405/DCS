@@ -1,0 +1,31 @@
+import java.util.*;
+
+public class Bully {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter number of processes: ");
+        int n = sc.nextInt();
+
+        int[] process = new int[n];
+        System.out.println("Enter process IDs:");
+        for (int i = 0; i < n; i++) {
+            process[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter initiator process ID: ");
+        int initiator = sc.nextInt();
+
+        System.out.println("\nProcess " + initiator + " starts election...");
+
+        int coordinator = initiator;
+        for (int id : process) {
+            if (id > initiator)
+                coordinator = id;
+        }
+
+        System.out.println("Processes higher than " + initiator + " respond.");
+        System.out.println("Process " + coordinator + " becomes the new coordinator.");
+
+        sc.close();
+    }
+}

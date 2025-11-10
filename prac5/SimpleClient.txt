@@ -1,0 +1,32 @@
+import java.io.*;
+import java.net.*;
+
+public class SimpleClient {
+    public static void main(String[] args) {
+        try (Socket socket = new Socket("localhost", 5000);
+             BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+             PrintWriter output = new PrintWriter(socket.getOutputStream(), true);
+             BufferedReader console = new BufferedReader(new InputStreamReader(System.in))) {
+
+            System.out.println("Connected to server.");
+
+            String message;
+            while (true) {
+                System.out.print("Enter two numbers (or type 'exit' to quit): ");
+                message = console.readLine();
+                output.println(message);
+
+                if (message.equalsIgnoreCase("exit")) {
+                    System.out.println("Exiting client...");
+                    break;
+                }
+
+                String serverReply = input.readLine();
+                System.out.println("Server replies: " + serverReply);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}

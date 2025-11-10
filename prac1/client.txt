@@ -1,0 +1,48 @@
+import java.rmi.Naming;
+import java.util.Scanner;
+
+public class Client {
+    public static void main(String[] args) {
+        try {
+            ServerIntf server = (ServerIntf) Naming.lookup("rmi://localhost/server");
+            Scanner sc = new Scanner(System.in);
+
+            System.out.println("Enter first number:");
+            double num1 = sc.nextDouble();
+
+            System.out.println("Enter second number:");
+            double num2 = sc.nextDouble();
+
+            System.out.println("Choose operation: add, sub, mul, div");
+            String op = sc.next();
+
+            double result = 0;
+            switch (op.toLowerCase()) {
+                case "add":
+                    result = server.addition(num1, num2);
+                    break;
+                case "sub":
+                    result = server.subtraction(num1, num2);
+                    break;
+                case "mul":
+                    result = server.multiplication(num1, num2);
+                    break;
+                case "div":
+                    result = server.division(num1, num2);
+                    break;
+                default:
+                    System.out.println("Invalid operation");
+                    sc.close();
+                    return;
+            }
+
+            System.out.println("Result: " + result);
+
+            sc.close();
+
+        } catch (Exception e) {
+            System.out.println("Client exception: " + e);
+            e.printStackTrace();
+        }
+    }
+}

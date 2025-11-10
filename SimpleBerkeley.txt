@@ -1,0 +1,70 @@
+import java.util.Scanner;
+
+public class SimpleBerkeley {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Step 1: Input number of processes
+        System.out.print("Enter number of processes: ");
+        int n = sc.nextInt();
+
+        int[] processIDs = new int[n];
+        int[] clockTimes = new int[n];
+
+        // Step 2: Input process IDs
+        System.out.println("Enter process IDs:");
+        for (int i = 0; i < n; i++) {
+            processIDs[i] = sc.nextInt();
+        }
+
+        // Step 3: Input local clock times
+        System.out.println("Enter local clock times for each process:");
+        for (int i = 0; i < n; i++) {
+            System.out.print("Process " + processIDs[i] + ": ");
+            clockTimes[i] = sc.nextInt();
+        }
+
+        // Step 4: Input coordinator ID
+        System.out.print("Enter coordinator process ID: ");
+        int coordinatorID = sc.nextInt();
+
+        // Step 5: Find coordinator index
+        int coordinatorIndex = 0;
+        for (int i = 0; i < n; i++) {
+            if (processIDs[i] == coordinatorID) {
+                coordinatorIndex = i;
+                break;
+            }
+        }
+
+        // Step 6: Print initial clock times
+        System.out.println("\nInitial Clock Times:");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Process " + processIDs[i] + ": " + clockTimes[i]);
+        }
+
+        // Step 7: Coordinator collects times and calculates average
+        int sum = 0;
+        for (int i = 0; i < n; i++) {
+            sum += clockTimes[i];
+        }
+        int averageTime = sum / n;
+
+        System.out.println("\nCoordinator (Process " + coordinatorID + ") calculates average time: " + averageTime);
+
+        // Step 8: Adjust all clocks to average time
+        System.out.println("\nAdjusting clocks:");
+        for (int i = 0; i < n; i++) {
+            clockTimes[i] = averageTime;
+            System.out.println("Process " + processIDs[i] + " clock adjusted to: " + clockTimes[i]);
+        }
+
+        // Step 9: Print final clock times
+        System.out.println("\nFinal Clock Times of all processes:");
+        for (int i = 0; i < n; i++) {
+            System.out.println("Process " + processIDs[i] + ": " + clockTimes[i]);
+        }
+
+        sc.close();
+    }
+}

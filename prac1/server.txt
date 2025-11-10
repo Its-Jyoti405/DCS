@@ -1,0 +1,19 @@
+import java.rmi.Naming;
+import java.rmi.registry.LocateRegistry;
+
+public class Server {
+    public static void main(String[] args) {
+        try {
+            // Start RMI registry programmatically if not started
+            LocateRegistry.createRegistry(1099);
+
+            ServerImpl serverImpl = new ServerImpl();
+            Naming.rebind("server", serverImpl);
+
+            System.out.println("Server is ready...");
+        } catch (Exception e) {
+            System.out.println("Exception occurred at server: " + e);
+            e.printStackTrace();
+        }
+    }
+}
