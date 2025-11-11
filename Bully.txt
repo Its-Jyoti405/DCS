@@ -18,13 +18,22 @@ public class Bully {
         System.out.println("\nProcess " + initiator + " starts election...");
 
         int coordinator = initiator;
+        boolean higherExists = false;
+
         for (int id : process) {
-            if (id > initiator)
+            if (id > initiator) {
                 coordinator = id;
+                higherExists = true;
+            }
         }
 
-        System.out.println("Processes higher than " + initiator + " respond.");
-        System.out.println("Process " + coordinator + " becomes the new coordinator.");
+        if (higherExists) {
+            System.out.println("Processes higher than " + initiator + " respond.");
+            System.out.println("Process " + coordinator + " becomes the new coordinator.");
+        } else {
+            System.out.println("No process has higher ID than " + initiator + ".");
+            System.out.println("Process " + initiator + " remains the coordinator.");
+        }
 
         sc.close();
     }
